@@ -4,7 +4,7 @@ Each numbered operating-system release uses one canonical directory:
 
 ```text
 releases/
-  v0012/
+  v0013/
     RELEASE-NOTES.md
     manifest.json
     SHA256SUMS
@@ -18,8 +18,8 @@ The corresponding large artifacts are staged locally with the same release
 version and uploaded as GitHub Release assets:
 
 ```text
-oyczero-v0012-install.img.xz
-oyczero-20261128T200841Z-g66f8745db3b3-update.oyu
+oyczero-v0013-install.img.xz
+oyczero-20261201T080509Z-ga54ace9140e8-update.oyu
 debian-runtime-1.1.9-arm64.oyp
 applaunch_0.6.111-oyczero.2_arm64.deb
 oyczero-m5market_0.6.111-oyczero.2_arm64.deb

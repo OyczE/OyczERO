@@ -3,6 +3,25 @@
 This changelog lists numbered public releases. Prereleases are marked
 explicitly; version 0002 was an internal test and was not published.
 
+## 0013 — 2026-12-01
+
+[Release v0013](https://github.com/OyczE/OyczERO/releases/tag/v0013)
+
+- Extended OycZERO Config to provisioning schema 3 with parity for the
+  persistent F2 Setup model: Wi-Fi country, console login, SSH/ADB startup,
+  status bar, network policy, USB role, external power and HDMI settings.
+- Kept password-required console login as the default while allowing explicit
+  automatic login and Shell, MLauncher or WiFiT3 startup selection.
+- Fixed owner-mode MLauncher startup after credential restore by keeping the
+  volatile account database traversable and exposing only the exact host
+  system D-Bus socket inside application namespaces.
+- Preserved private persistent credential state, read-only Buildroot root,
+  writable DATA applications and signed A/B updates.
+- Hardware-accepted the exact clean full installer and signed updater, including
+  provisioning-record erasure, repeated reboot autostart as `pi`, system-bus
+  connectivity and unchanged persistent DATA hashes.
+- Retained Debian runtime `1.1.9`, APPLaunch/Store `0.6.111` and WiFiT3 `0.7.2`.
+
 ## 0012 — 2026-11-28
 
 [Release v0012](https://github.com/OyczE/OyczERO/releases/tag/v0012)

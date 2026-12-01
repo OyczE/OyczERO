@@ -12,9 +12,9 @@ Download numbered releases from
 published SHA-256 checksum before installation.
 
 The current stable release is
-[OycZERO 0012](https://github.com/OyczE/OyczERO/releases/tag/v0012).
+[OycZERO 0013](https://github.com/OyczE/OyczERO/releases/tag/v0013).
 
-OycZERO 0012 provides:
+OycZERO 0013 provides:
 
 - one universal Host/LAN and USB-peripheral/ADB SD-card image;
 - a separate signed A/B update for existing installations;
@@ -31,8 +31,13 @@ OycZERO 0012 provides:
 - first-boot owner, optional user, Wi-Fi, audio, package and autostart
   provisioning without sending the selected image or entered credentials to a
   server;
+- configuration parity between F2 Setup and OycZERO Config for console login,
+  SSH/ADB startup, status bar, network policy, USB role, external power and
+  HDMI behavior;
 - early volatile identity creation so udev assigns the correct MLauncher
-  framebuffer and keyboard permissions on every cold boot.
+  framebuffer and keyboard permissions on every cold boot;
+- owner-mode MLauncher access to the exact host system D-Bus socket while
+  keeping the immutable root and persistent credential state isolated.
 
 Artifact types are intentionally separate:
 
@@ -51,7 +56,7 @@ See the [complete user guide](USAGE.md),
 
 ## Quick start
 
-1. Write `oyczero-v0012-install.img.xz` with Raspberry Pi Imager using
+1. Write `oyczero-v0013-install.img.xz` with Raspberry Pi Imager using
    **Use custom**. A full image erases the existing card and DATA.
 2. Let the graphical ten-step installer finish. Card preparation normally takes
    about ten minutes and can take longer on a slower SD card. A long step 7 is
@@ -63,7 +68,7 @@ See the [complete user guide](USAGE.md),
 
 To preconfigure a private image, open
 [OycZERO Config](https://oycze.github.io/OyczERO/OycZERO-Config/), download and
-select the reviewed v0012 `.img.xz`, choose the required settings and save the
+select the reviewed v0013 `.img.xz`, choose the required settings and save the
 generated `.img`. All assembly happens locally. Write that generated file with
 Raspberry Pi Imager. It contains the entered password and Wi-Fi credentials
 until the first successful boot, so keep it private and delete it after use.

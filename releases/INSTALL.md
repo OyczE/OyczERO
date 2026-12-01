@@ -12,7 +12,7 @@ card and complete write verification.
 This operation replaces the partition table and erases existing DATA, including
 settings, credentials and user files. Back up required files first.
 
-The OycZERO 0012 installer presents ten graphical stages covering card
+The OycZERO 0013 installer presents ten graphical stages covering card
 preparation, both system slots, DATA, verification and the offline application
 suite. Allow about ten minutes for provisioning and longer on a slow card.
 Steps 7 through 9 can take several minutes while the offline Debian runtime is
@@ -56,7 +56,7 @@ bytes without line breaks.
 ## Customized browser image
 
 [OycZERO Config](https://oycze.github.io/OyczERO/OycZERO-Config/) assembles a
-custom v0012 image locally in a modern Chromium-family browser. Download the
+custom v0013 image locally in a modern Chromium-family browser. Download the
 reviewed `.img.xz`, select it on the page, verify the embedded release identity
 and choose the owner, optional user, Wi-Fi, installer-audio, package and
 autostart settings. Save the generated `.img`, then write and verify it with
@@ -96,7 +96,7 @@ They are separate from both the initial-install image and the `.oyu` operating-
 system update. Follow the package's release notes for compatibility and install
 commands.
 
-OycZERO 0012 fresh installations include an offline DATA-resident default
+OycZERO 0013 fresh installations include an offline DATA-resident default
 suite: Debian runtime `1.1.9`, official APPLaunch `0.6.111` and its matching
 Store. The same immutable release assets can repair or complete an updated
 system without replacing DATA.
@@ -111,7 +111,7 @@ The signed `.oyp` initializes the Debian runtime. The two published `.deb`
 assets are verified against the release lock and installed inside that runtime;
 they are not passed directly to `oyczero app install`. MLauncher is the default
 startup target. Esc during its startup countdown keeps Shell for the current
-boot. OycZERO 0012 uses a one-second startup countdown. Holding Fn+Esc for
+boot. OycZERO 0013 uses a one-second startup countdown. Holding Fn+Esc for
 about two seconds exits the running launcher through the host-owned cleanup
 path.
 

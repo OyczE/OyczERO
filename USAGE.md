@@ -1,6 +1,6 @@
 # OycZERO user guide
 
-This guide describes OycZERO 0012 on CardputerZero v0.5.
+This guide describes OycZERO 0013 on CardputerZero v0.5.
 
 ## System model
 
@@ -78,8 +78,8 @@ not require a complexity policy and stores only password hashes.
 ### OycZERO Config
 
 [OycZERO Config](https://oycze.github.io/OyczERO/OycZERO-Config/) can prepare a
-private v0012 image before it is written to the SD card. Download and select the
-reviewed v0012 `.img.xz`, confirm its embedded identity and choose the owner
+private v0013 image before it is written to the SD card. Download and select the
+reviewed v0013 `.img.xz`, confirm its embedded identity and choose the owner
 password, optional user, Wi-Fi, installer mute, offline packages and final
 autostart target. The browser saves a raw `.img`; write and verify that file
 with Raspberry Pi Imager.

@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#080a09">
     <meta name="description" content="Build a personalized OycZERO installer image locally in your browser.">
     <title>OycZERO Image Builder</title>
-    <script type="module" crossorigin src="./assets/index-CYXdYhz3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DkXLmrPJ.css">
+    <script type="module" crossorigin src="./assets/index-CV_OYIxG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Be7W4Vwd.css">
   </head>
   <body>
     <a class="skip-link" href="#builder-form">Skip to image builder</a>
@@ -19,7 +19,7 @@
       </a>
       <div class="release-status">
         <span class="status-dot" aria-hidden="true"></span>
-        v0012 provisioning laboratory
+        v0013 stable release
       </div>
     </header>
 
@@ -30,7 +30,7 @@
           <p class="lede">Combine the reviewed OycZERO installer with your owner account, network, packages and boot target. The image stays on this computer; Raspberry Pi Imager still writes and verifies the card.</p>
         </div>
         <dl class="artifact-facts">
-          <div><dt>Base</dt><dd>v0012 candidate</dd></div>
+          <div><dt>Base</dt><dd>v0013 stable</dd></div>
           <div><dt>Assembly</dt><dd>Local browser</dd></div>
           <div><dt>Card write</dt><dd>Raspberry Pi Imager</dd></div>
         </dl>
@@ -70,18 +70,18 @@
             <div class="stage-heading">
               <div>
                 <h2 id="source-title">Choose the reviewed source</h2>
-                <p>Select the v0012 installer candidate and record its published identity.</p>
+                <p>Select the exact v0013 stable installer and record its reviewed identity.</p>
               </div>
               <output id="source-state" class="stage-state">Source required</output>
             </div>
 
-            <a id="download-release" class="source-choice source-pending" aria-disabled="true">
+            <a id="download-release" class="source-choice" href="https://github.com/OyczE/OyczERO/releases/download/v0013/oyczero-v0013-install.img.xz">
               <span class="source-marker" aria-hidden="true">A</span>
               <span class="choice-copy">
-                <strong id="download-release-title">Download reviewed v0012 image</strong>
-                <small id="download-release-detail">Not published yet. Use the reviewed local file below for hardware acceptance.</small>
+                <strong id="download-release-title">Download reviewed v0013 image</strong>
+                <small id="download-release-detail">Official v0013 release asset</small>
               </span>
-              <span id="download-release-size" class="choice-size">Not published</span>
+              <span id="download-release-size" class="choice-size">465.4 MiB</span>
             </a>
 
             <label class="source-choice">
@@ -155,7 +155,7 @@
                   <small>Ordinary UID/GID 1100 account on host and Debian; no sudo or hardware groups.</small>
                 </span>
               </label>
-              <fieldset id="extra-user-fields" class="revealed-fields" hidden disabled>
+              <fieldset id="extra-user-fields" class="revealed-fields" disabled>
                 <legend>Additional account</legend>
                 <label>
                   Username
@@ -182,12 +182,19 @@
                   <small>One WPA/WPA2-Personal profile. Ethernet preference remains unchanged.</small>
                 </span>
               </label>
-              <fieldset id="wifi-fields" class="revealed-fields" hidden disabled>
+              <fieldset id="wifi-fields" class="revealed-fields" disabled>
                 <legend>Wi-Fi profile</legend>
-                <label class="span-two">
+                <label>
                   Network name (SSID)
                   <input id="wifi-ssid" autocomplete="off">
                 </label>
+                <label>
+                  Country / region
+                  <select id="wifi-country" aria-describedby="wifi-country-note">
+                    <option value="">Select country</option>
+                  </select>
+                </label>
+                <p id="wifi-country-note" class="field-note full-row">Required to apply the correct radio rules. No country is selected automatically.</p>
                 <label class="inline-check field-option full-row">
                   <input id="wifi-hidden" type="checkbox">
                   Hidden network
@@ -217,8 +224,113 @@
           </div>
         </section>
 
-        <section class="stage" aria-labelledby="profile-title">
+        <section class="stage" aria-labelledby="settings-title">
           <div class="stage-index" aria-hidden="true">4</div>
+          <div class="stage-content">
+            <div class="stage-heading">
+              <div>
+                <h2 id="settings-title">Set the initial system policy</h2>
+                <p>These values match the persistent options available later in F2 Setup.</p>
+              </div>
+              <output id="settings-state" class="stage-state">Defaults</output>
+            </div>
+
+            <div class="settings-grid">
+              <fieldset class="settings-group">
+                <legend>Console</legend>
+                <label>
+                  Console login
+                  <select id="console-login" data-setting-id="console_login" data-default="password_required">
+                    <option value="password_required" selected>Password required</option>
+                    <option value="automatic">Automatic login</option>
+                  </select>
+                </label>
+                <label class="inline-check setting-check">
+                  <input id="status-bar" type="checkbox" checked data-setting-id="status_bar" data-default="true">
+                  Show status bar
+                </label>
+              </fieldset>
+
+              <fieldset class="settings-group">
+                <legend>Access</legend>
+                <label class="inline-check setting-check">
+                  <input id="ssh-autostart" type="checkbox" checked data-setting-id="ssh_autostart" data-default="true">
+                  Start SSH when credentials are ready
+                </label>
+                <label class="inline-check setting-check">
+                  <input id="adb-autostart" type="checkbox" checked data-setting-id="adb_autostart" data-default="true">
+                  Allow ADB in the compatible USB role
+                </label>
+              </fieldset>
+
+              <fieldset class="settings-group">
+                <legend>Network</legend>
+                <label class="inline-check setting-check">
+                  <input id="wifi-at-boot" type="checkbox" checked data-setting-id="wifi_at_boot" data-default="true">
+                  Connect configured Wi-Fi at boot
+                </label>
+                <label>
+                  Connection mode
+                  <select id="network-mode" data-setting-id="network_mode" data-default="lan_preferred">
+                    <option value="lan_preferred" selected>LAN preferred</option>
+                    <option value="parallel">LAN + Wi-Fi</option>
+                  </select>
+                </label>
+              </fieldset>
+
+              <fieldset class="settings-group">
+                <legend>Hardware</legend>
+                <label>
+                  USB role
+                  <select id="usb-role" data-setting-id="usb_role" data-default="auto">
+                    <option value="auto" selected>Automatic</option>
+                    <option value="host">Host</option>
+                    <option value="adb">ADB device</option>
+                  </select>
+                </label>
+                <label class="inline-check setting-check">
+                  <input id="ext-5v" type="checkbox" data-setting-id="ext_5v" data-default="false">
+                  Enable EXT 5V
+                </label>
+                <label class="inline-check setting-check">
+                  <input id="grove-5v" type="checkbox" data-setting-id="grove_5v" data-default="false">
+                  Enable Grove 5V
+                </label>
+              </fieldset>
+
+              <fieldset class="settings-group settings-display">
+                <legend>Display</legend>
+                <label>
+                  HDMI mode
+                  <select id="hdmi-mode" data-setting-id="hdmi_mode" data-default="off">
+                    <option value="off" selected>Off</option>
+                    <option value="mirror">Mirror</option>
+                    <option value="terminal">Terminal</option>
+                  </select>
+                </label>
+                <label>
+                  HDMI resolution
+                  <select id="hdmi-resolution" data-setting-id="hdmi_resolution" data-default="auto">
+                    <option value="auto" selected>Automatic</option>
+                    <option value="1280x720">1280 × 720</option>
+                    <option value="1920x1080">1920 × 1080</option>
+                  </select>
+                </label>
+                <label>
+                  Terminal font size
+                  <select id="hdmi-font-size" data-setting-id="hdmi_font_size" data-default="32">
+                    <option value="16">16 px</option>
+                    <option value="24">24 px</option>
+                    <option value="32" selected>32 px</option>
+                  </select>
+                </label>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage" aria-labelledby="profile-title">
+          <div class="stage-index" aria-hidden="true">5</div>
           <div class="stage-content">
             <div class="stage-heading">
               <div>
@@ -230,12 +342,24 @@
 
             <div class="profile-grid">
               <fieldset>
-                <legend>Expected card capacity</legend>
+                <legend>Card capacity class</legend>
                 <div class="capacity-options">
-                  <label><input type="radio" name="capacity" value="32" checked><span>32</span><small>GiB</small></label>
-                  <label><input type="radio" name="capacity" value="64"><span>64</span><small>GiB</small></label>
-                  <label><input type="radio" name="capacity" value="128"><span>128</span><small>GiB</small></label>
-                  <label><input type="radio" name="capacity" value="256"><span>256</span><small>GiB</small></label>
+                  <label><input type="radio" name="capacity" value="8"><span>8</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="16"><span>16</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="32" checked><span>32</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="64"><span>64</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="128"><span>128</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="256"><span>256</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="512"><span>512</span><small>GB</small></label>
+                  <label><input type="radio" name="capacity" value="1000"><span>1</span><small>TB</small></label>
+                  <label><input type="radio" name="capacity" value="2000"><span>2</span><small>TB</small></label>
+                </div>
+                <div id="capacity-estimate" class="capacity-estimate" data-rating="generous" role="status" aria-live="polite">
+                  <div><span>Reserved layout</span><strong><span id="capacity-system">2.3 GiB</span> system</strong></div>
+                  <div><span>Estimated partition</span><strong><span id="capacity-data">27.6 GiB</span> DATA</strong></div>
+                  <div><span>Planning reserve</span><strong><span id="capacity-headroom">23.1 GiB</span> headroom</strong></div>
+                  <p id="capacity-advisory">Generous headroom for the selected packages.</p>
+                  <small>Planning estimate only. The installer uses the card's detected size; filesystem overhead and real media capacity vary.</small>
                 </div>
               </fieldset>
 
@@ -253,7 +377,7 @@
 
               <label class="autostart-field">
                 Boot target
-                <select id="autostart">
+                <select id="autostart" data-setting-id="startup_app" data-default="shell">
                   <option value="shell" selected>Shell</option>
                   <option value="m5launcher">M5Launcher</option>
                   <option value="wifit3">WiFiT3</option>
@@ -265,7 +389,7 @@
         </section>
 
         <section class="stage stage-build" aria-labelledby="build-title">
-          <div class="stage-index" aria-hidden="true">5</div>
+          <div class="stage-index" aria-hidden="true">6</div>
           <div class="stage-content">
             <div class="stage-heading">
               <div>
@@ -286,17 +410,20 @@
             <div class="build-line">
               <div class="output-name">
                 <span>Output file</span>
-                <strong id="output-name">oyczero-v0012-custom.img</strong>
+                <strong id="output-name">oyczero-v0013-custom.img</strong>
               </div>
-              <button id="build-button" type="submit" disabled>
-                <span>Build custom image</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-              </button>
+              <div class="build-actions">
+                <button id="build-button" type="submit" disabled>
+                  <span id="build-button-label">Build custom image</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </button>
+                <button id="clear-sensitive" class="button-secondary" type="button">Clear sensitive fields</button>
+              </div>
             </div>
 
             <div id="progress-panel" class="progress-panel" hidden>
               <div class="progress-copy"><span id="progress-label">Preparing image stream</span><span id="progress-value">0 MiB</span></div>
-              <progress id="progress" max="654131200" value="0">0%</progress>
+              <progress id="progress" max="654139392" value="0">0%</progress>
             </div>
 
             <p id="result" class="result" role="status" aria-live="polite">Complete the required fields to unlock the local build.</p>
