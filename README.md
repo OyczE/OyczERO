@@ -12,9 +12,9 @@ Download numbered releases from
 published SHA-256 checksum before installation.
 
 The current stable release is
-[OycZERO 0013](https://github.com/OyczE/OyczERO/releases/tag/v0013).
+[OycZERO 0014](https://github.com/OyczE/OyczERO/releases/tag/v0014).
 
-OycZERO 0013 provides:
+OycZERO 0014 provides:
 
 - one universal Host/LAN and USB-peripheral/ADB SD-card image;
 - a separate signed A/B update for existing installations;
@@ -38,6 +38,8 @@ OycZERO 0013 provides:
   framebuffer and keyboard permissions on every cold boot;
 - owner-mode MLauncher access to the exact host system D-Bus socket while
   keeping the immutable root and persistent credential state isolated.
+- bounded repair of the persistent `pi` XDG directories before native
+  applications start, including existing homes previously created as root.
 
 Artifact types are intentionally separate:
 
@@ -56,7 +58,7 @@ See the [complete user guide](USAGE.md),
 
 ## Quick start
 
-1. Write `oyczero-v0013-install.img.xz` with Raspberry Pi Imager using
+1. Write `oyczero-v0014-install.img.xz` with Raspberry Pi Imager using
    **Use custom**. A full image erases the existing card and DATA.
 2. Let the graphical ten-step installer finish. Card preparation normally takes
    about ten minutes and can take longer on a slower SD card. A long step 7 is
@@ -68,7 +70,7 @@ See the [complete user guide](USAGE.md),
 
 To preconfigure a private image, open
 [OycZERO Config](https://oycze.github.io/OyczERO/OycZERO-Config/), download and
-select the reviewed v0013 `.img.xz`, choose the required settings and save the
+select the reviewed v0014 `.img.xz`, choose the required settings and save the
 generated `.img`. All assembly happens locally. Write that generated file with
 Raspberry Pi Imager. It contains the entered password and Wi-Fi credentials
 until the first successful boot, so keep it private and delete it after use.

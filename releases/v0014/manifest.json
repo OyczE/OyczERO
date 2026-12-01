@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "release": "v0014",
+  "draft": false,
+  "build": {
+    "build_id": "20261201T155058Z-g56cf1304b491",
+    "built_at_utc": "2026-12-01T15:50:58Z",
+    "git_commit": "56cf1304b491324730eab8d09f6ef7a7a1fa0752",
+    "dirty": false,
+    "version": "0014"
+  },
+  "publication_eligible": true,
+  "publication_blockers": [],
+  "artifacts": [
+    {
+      "file": "oyczero-v0014-install.img.xz",
+      "kind": "fresh-install",
+      "profile": "usb-otg-auto-seed-v2-schema-3",
+      "size": 486337656,
+      "sha256": "239fbce7a9be5a99a3bbe21088c3e5254cce20dcb1a207a9cf3cf1c231ee7672",
+      "extracted_size": 654139392,
+      "extracted_sha256": "83741cb6159edb3804d884b6b8c1dbe4b9f3fef72227a0ad76d0501289102dc0",
+      "root_bytes": 384655360,
+      "root_sha256": "7a9cc731900a9be2aa14f7788ecf18653a2f4762b0d08820a6bc16a4bbe5a553",
+      "installer_id": "96c6e0a727bc641389e9d83248816d8e",
+      "physical_fresh_install_validated": true
+    },
+    {
+      "file": "oyczero-20261201T155058Z-g56cf1304b491-update.oyu",
+      "kind": "signed-ab-update",
+      "profile": "data-preserving",
+      "size": 393142688,
+      "sha256": "75b13c8c0a034d87abe2db4957a8d4c7af9745fd7d8e0a8453a9277eeb180da9",
+      "root_bytes": 384655360,
+      "manifest_files": 368,
+      "signature_verified": true,
+      "payload_hashes_verified": true,
+      "physical_update_validated": true
+    },
+    {
+      "file": "debian-runtime-1.1.9-arm64.oyp",
+      "kind": "signed-optional-runtime",
+      "profile": "debian-trixie-cardputerzero-v0.5-aarch64",
+      "size": 202550024,
+      "sha256": "a62010368d6b22d318331c15885335e1330279430f0a49505e6a70495ba51a4c",
+      "package_id": "debian-runtime",
+      "package_version": "1.1.9",
+      "minimum_os_version": "0008",
+      "signature_verified": true,
+      "payload_hashes_verified": true,
+      "physical_package_validated": true
+    },
+    {
+      "file": "applaunch_0.6.111-oyczero.2_arm64.deb",
+      "kind": "native-debian-application",
+      "profile": "debian-runtime-aarch64",
+      "size": 41242888,
+      "sha256": "e30a0071b3167af402e71856522ceee43f4cc2f719546800804ba8d093f515cb",
+      "package_id": "applaunch",
+      "package_version": "0.6.111-oyczero.2",
+      "suite_lock_verified": true,
+      "physical_runtime_validated": true
+    },
+    {
+      "file": "oyczero-m5market_0.6.111-oyczero.2_arm64.deb",
+      "kind": "native-debian-application",
+      "profile": "debian-runtime-aarch64",
+      "size": 1329004,
+      "sha256": "974d5b63d94718fc4d8cd5c0218897cc952182f8ec541dc49b193ade2704bd9c",
+      "package_id": "oyczero-m5market",
+      "package_version": "0.6.111-oyczero.2",
+      "suite_lock_verified": true,
+      "physical_runtime_validated": true
+    },
+    {
+      "file": "wifit3-0.7.2-arm64.oyp",
+      "kind": "signed-optional-application",
+      "profile": "cardputerzero-v0.5-aarch64",
+      "size": 43338624,
+      "sha256": "5dffc48506e11f37c34bac06032b7b8202180688d11b183bd8edab39f67d7c3e",
+      "package_id": "wifit3",
+      "package_version": "0.7.2",
+      "minimum_os_version": "0010",
+      "upstream_revision": "2a2d91ed908867496c76c470ae143af864b07022",
+      "signature_verified": true,
+      "payload_hashes_verified": true,
+      "physical_package_validated": true
+    }
+  ],
+  "validation": {
+    "source_and_image": "Stage 0: 421 selected tests passed; Stage 3 completed successfully on the exact clean release image",
+    "reproducibility": "two isolated Buildroot volumes produced the public installer byte for byte",
+    "unified_installer": "the exact offline ARM64 ten-step installation integration passed",
+    "web_image_builder": "81 tests, type checking, production build, responsive capture, browser smoke and exact accepted-image streaming passed",
+    "signed_update_package": "Ed25519 signature and all 368 payload hashes verified by the production parser",
+    "compressed_installer": "XZ integrity, extracted size and extracted SHA-256 verified",
+    "physical_fresh_install_scope": "the exact clean XZ completed all ten stages, installed and launched CyberCam from Market, and repeated visible password-login-to-MLauncher autostart after a controlled reboot",
+    "physical_update_scope": "the exact signed updater passed inactive-slot write and readback, trial boot, automatic commit and DATA-preservation checks",
+    "application_runtime": "the accepted hardware system runs Debian runtime 1.1.9 and APPLaunch/Store 0.6.111 as pi; bounded XDG state remains writable by UID 1000",
+    "qemu_scope": "ARM64 user mode and disposable loop devices on the host kernel; not full CM0 or peripheral emulation"
+  }
+}

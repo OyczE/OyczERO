@@ -3,6 +3,23 @@
 This changelog lists numbered public releases. Prereleases are marked
 explicitly; version 0002 was an internal test and was not published.
 
+## 0014 — 2026-12-01
+
+[Release v0014](https://github.com/OyczE/OyczERO/releases/tag/v0014)
+
+- Repairs the bounded persistent XDG directories used by native applications
+  when an existing MLauncher home contains root-owned state.
+- Creates and assigns `~pi/.config`, `.cache`, `.local`, `.local/state` and
+  `.local/share` to UID/GID 1000 without recursively changing application data
+  or reinstalling Debian packages.
+- Preserves the immutable Buildroot host, signed A/B updates, DATA settings,
+  Debian runtime `1.1.9`, APPLaunch/Store `0.6.111` and WiFiT3 `0.7.2`.
+- Hardware-accepts the exact clean full installer and signed update. The fresh
+  installation completed all ten stages, installed and launched CyberCam from
+  the Store, and repeated password-login-to-MLauncher autostart after reboot.
+- Promotes OycZERO Config to the exact v0014 installer identity after unit,
+  type, production, browser, responsive and exact-image streaming checks.
+
 ## 0013 — 2026-12-01
 
 [Release v0013](https://github.com/OyczE/OyczERO/releases/tag/v0013)
